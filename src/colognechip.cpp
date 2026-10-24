@@ -427,10 +427,9 @@ int CologneChip::spi_put(uint8_t cmd, const uint8_t *tx, uint8_t *rx, uint32_t l
 
 	_jtag->shiftIR(JTAG_SPI_BYPASS, 6, Jtag::SHIFT_DR);
 
-	int drlen = (rx == NULL) ? 8*xfer_len : 8*xfer_len+1;
+	int shift = _jtag->get_devices_list().size() + 1;
+	int drlen = 8*xfer_len + ((rx == NULL) ? 0 : shift);
 	_jtag->read_write(jtx, (rx == NULL) ? NULL : jrx, drlen, false);
-
-	int shift = _jtag->get_devices_list().size();
 
 	if (rx != NULL) {
 		for (uint32_t i=0; i < len; i++) {
